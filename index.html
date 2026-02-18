@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Foto a PDF</title>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Preparado para PWA futura -->
+    <meta name="theme-color" content="#0C2340">
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0C2340">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>📄 Convertidor de Fotos a PDF</h1>
+
+        <!-- ========================= -->
+        <!-- PASO 1 -->
+        <!-- ========================= -->
+        <div class="step step-1">
+            <label for="modeSelect"><strong>Paso 1:</strong> Tipo de generación</label>
+            <select id="modeSelect">
+                <option value="individual">Transformar cada Imagen en PDFs separados (ZIP)</option>
+                <option value="combined">Transformar cada Imagen en un PDF integrado (ZIP)</option>
+                <option value="both">Transformar cadaImagen en PDFs individuales + integrado (ZIP)</option>
+            </select>
+
+            <p style="font-size: 13px; margin-top: 8px; color: #555;">
+                Recomendación: Usa la app de escáner de tu teléfono para recortar documentos antes de subirlos.
+            </p>
+        </div>
+
+        <!-- ========================= -->
+        <!-- PASO 2 -->
+        <!-- ========================= -->
+        <div class="step step-2">
+            <label for="imageInput"><strong>Paso 2:</strong> Selecciona imágenes</label>
+            <input type="file" id="imageInput" accept="image/*" multiple disabled>
+        </div>
+
+        <!-- ========================= -->
+        <!-- PASO 3 -->
+        <!-- ========================= -->
+        <div class="step step-3">
+            <button id="convertBtn" disabled>
+                Generar ZIP
+            </button>
+        </div>
+
+        <!-- Estado / mensajes -->
+        <div id="output"></div>
+
+        <!-- Botón compartir (oculto hasta generar ZIP) -->
+        <button id="shareBtn" style="display:none; margin-top:10px;">
+            Compartir último ZIP
+        </button>
+
+    </div>
+
+    <!-- Librerías -->
+    <script src="libs/jspdf.umd.min.js"></script>
+    <script src="libs/jszip.min.js"></script>
+    <script src="libs/FileSaver.min.js"></script>
+
+    <!-- Script principal -->
+    <script src="app.js"></script>
+
+</body>
+</html>

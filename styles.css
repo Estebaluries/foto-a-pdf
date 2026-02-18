@@ -1,0 +1,240 @@
+/* =====================================
+   RESET
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =====================================
+   BASE
+===================================== */
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0C2340;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+/* =====================================
+   CONTAINER
+===================================== */
+
+.container {
+    background-color: #FFFFFF;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    padding: 40px;
+    width: 100%;
+    max-width: 700px;
+    animation: fadeInUp 0.5s ease-out;
+    transition: all 0.3s ease;
+}
+
+/* Entrada suave tipo app */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   TITLE
+===================================== */
+
+h1 {
+    color: #0C2340;
+    margin-bottom: 28px;
+    font-size: 28px;
+    text-align: center;
+}
+
+/* =====================================
+   STEPS
+===================================== */
+
+.step {
+    margin-top: 22px;
+    transition: all 0.3s ease;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* =====================================
+   FORM ELEMENTS
+===================================== */
+
+select,
+input[type="file"],
+button {
+    width: 100%;
+    min-height: 56px;
+    font-size: 17px;
+    border-radius: 16px;
+    padding: 14px;
+}
+
+/* Select */
+
+select {
+    border: 2px solid #0C2340;
+    background: #F3F4F6;
+    transition: all 0.2s ease;
+}
+
+/* File input */
+
+input[type="file"] {
+    border: 2px dashed #0C2340;
+    background: #F8FAFC;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Button */
+
+button {
+    background-color: #0C2340;
+    color: white;
+    border: none;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+/* Hover */
+
+button:hover {
+    background-color: #1B365D;
+}
+
+/* Press effect */
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Disabled state */
+
+button:disabled,
+input:disabled,
+select:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   ACTIVE STEP ANIMATION
+===================================== */
+
+.active-step {
+    animation: pulseHighlight 0.4s ease;
+    box-shadow: 0 0 0 4px rgba(12, 35, 64, 0.25);
+}
+
+@keyframes pulseHighlight {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1.02); }
+}
+
+/* =====================================
+   OUTPUT + SUCCESS
+===================================== */
+
+#output {
+    margin-top: 20px;
+    font-size: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.success-animation {
+    animation: successPop 0.4s ease;
+}
+
+@keyframes successPop {
+    0% { transform: scale(0.95); opacity: 0.7; }
+    50% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+/* =====================================
+   SHARE BUTTON ANIMATION
+===================================== */
+
+#shareBtn {
+    margin-top: 16px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+#shareBtn.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =====================================
+   RESPONSIVE - TABLET
+===================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 16px;
+        align-items: flex-start;
+    }
+
+    .container {
+        padding: 28px;
+        border-radius: 20px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}
+
+/* =====================================
+   RESPONSIVE - MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    select,
+    input[type="file"],
+    button {
+        min-height: 52px;
+        font-size: 16px;
+    }
+}
